@@ -1,0 +1,241 @@
+{
+  "schema": "phone-candidate.schema.json",
+  "generated": "2026-08-04",
+  "phones": [
+    {
+      "phone_id": "iphone-16-pro",
+      "name": "iPhone 16 Pro",
+      "brand": "Apple",
+      "ecosystem": "ios",
+      "tier": "flagship",
+      "price_usd": 999,
+      "release_year": 2024,
+      "specs": {
+        "performance_score": 92,
+        "camera_score": 94,
+        "battery_hours": 29,
+        "display_score": 93,
+        "ram_gb": 8,
+        "storage_gb": 128,
+        "peak_brightness_nits": 2000,
+        "refresh_hz_min": 1,
+        "refresh_hz_max": 120,
+        "panel_type": "ltpo-oled",
+        "main_sensor_size": "1/1.28",
+        "has_telephoto": true,
+        "has_ultrawide": true,
+        "charge_watts": 27,
+        "has_headphone_jack": false,
+        "has_physical_sim": true,
+        "ip_rating": "IP68",
+        "bands_5g": ["n1", "n3", "n78", "n77", "n41"],
+        "repairability_score": 6
+      },
+      "support": { "os_update_years": 5, "security_update_years": 6, "release_date": "2024-09-20", "eol": false },
+      "tco_inputs": { "annual_subscription_usd": 36, "repair_risk_usd": 220, "trade_in_retention_override": { "1": 0.60, "2": 0.45, "3": 0.32, "4": 0.22, "5": 0.14 } },
+      "delighters": ["Apple Intelligence on-device", "satellite SOS"],
+      "benchmark_confidence": "measured"
+    },
+    {
+      "phone_id": "iphone-16",
+      "name": "iPhone 16",
+      "brand": "Apple",
+      "ecosystem": "ios",
+      "tier": "upper_mid",
+      "price_usd": 799,
+      "release_year": 2024,
+      "specs": {
+        "performance_score": 88, "camera_score": 88, "battery_hours": 27, "display_score": 86,
+        "ram_gb": 8, "storage_gb": 128, "peak_brightness_nits": 1600, "refresh_hz_min": 1, "refresh_hz_max": 120,
+        "panel_type": "oled", "main_sensor_size": "1/1.56", "has_telephoto": false, "has_ultrawide": true,
+        "charge_watts": 27, "has_headphone_jack": false, "has_physical_sim": true, "ip_rating": "IP68",
+        "bands_5g": ["n1", "n3", "n78", "n77"], "repairability_score": 5
+      },
+      "support": { "os_update_years": 5, "security_update_years": 6, "release_date": "2024-09-20", "eol": false },
+      "tco_inputs": { "annual_subscription_usd": 36, "repair_risk_usd": 180, "trade_in_retention_override": { "1": 0.55, "2": 0.40, "3": 0.28, "4": 0.18, "5": 0.10 } },
+      "delighters": ["Apple Intelligence on-device"],
+      "benchmark_confidence": "measured"
+    },
+    {
+      "phone_id": "galaxy-s25-ultra",
+      "name": "Galaxy S25 Ultra",
+      "brand": "Samsung",
+      "ecosystem": "android",
+      "tier": "ultra_flagship",
+      "price_usd": 1299,
+      "release_year": 2025,
+      "specs": {
+        "performance_score": 95, "camera_score": 96, "battery_hours": 30, "display_score": 96,
+        "ram_gb": 12, "storage_gb": 256, "peak_brightness_nits": 2600, "refresh_hz_min": 1, "refresh_hz_max": 120,
+        "panel_type": "ltpo-oled", "main_sensor_size": "1/1.28", "has_telephoto": true, "has_ultrawide": true,
+        "charge_watts": 45, "has_headphone_jack": false, "has_physical_sim": true, "ip_rating": "IP68",
+        "bands_5g": ["n1", "n3", "n78", "n77", "n41", "n28"], "repairability_score": 5
+      },
+      "support": { "os_update_years": 7, "security_update_years": 7, "release_date": "2025-01-22", "eol": false },
+      "tco_inputs": { "annual_subscription_usd": 30, "repair_risk_usd": 250 },
+      "delighters": ["S Pen", "Galaxy AI", "satellite messaging"],
+      "benchmark_confidence": "measured"
+    },
+    {
+      "phone_id": "galaxy-a56",
+      "name": "Galaxy A56",
+      "brand": "Samsung",
+      "ecosystem": "android",
+      "tier": "mid",
+      "price_usd": 449,
+      "release_year": 2025,
+      "specs": {
+        "performance_score": 62, "camera_score": 70, "battery_hours": 33, "display_score": 74,
+        "ram_gb": 8, "storage_gb": 256, "peak_brightness_nits": 1200, "refresh_hz_min": 30, "refresh_hz_max": 120,
+        "panel_type": "amoled", "main_sensor_size": "1/1.56", "has_telephoto": false, "has_ultrawide": true,
+        "charge_watts": 45, "has_headphone_jack": false, "has_physical_sim": true, "ip_rating": "IP67",
+        "bands_5g": ["n1", "n3", "n78", "n28"], "repairability_score": 6
+      },
+      "support": { "os_update_years": 4, "security_update_years": 5, "release_date": "2025-03-12", "eol": false },
+      "tco_inputs": { "annual_subscription_usd": 15, "repair_risk_usd": 110 },
+      "delighters": ["AI photo editing"],
+      "benchmark_confidence": "measured"
+    },
+    {
+      "phone_id": "pixel-9-pro",
+      "name": "Pixel 9 Pro",
+      "brand": "Google",
+      "ecosystem": "android",
+      "tier": "flagship",
+      "price_usd": 999,
+      "release_year": 2024,
+      "specs": {
+        "performance_score": 86, "camera_score": 95, "battery_hours": 28, "display_score": 90,
+        "ram_gb": 16, "storage_gb": 128, "peak_brightness_nits": 2000, "refresh_hz_min": 1, "refresh_hz_max": 120,
+        "panel_type": "ltpo-oled", "main_sensor_size": "1/1.31", "has_telephoto": true, "has_ultrawide": true,
+        "charge_watts": 30, "has_headphone_jack": false, "has_physical_sim": true, "ip_rating": "IP68",
+        "bands_5g": ["n1", "n3", "n78", "n77", "n41"], "repairability_score": 6
+      },
+      "support": { "os_update_years": 7, "security_update_years": 7, "release_date": "2024-08-22", "eol": false },
+      "tco_inputs": { "annual_subscription_usd": 20, "repair_risk_usd": 190 },
+      "delighters": ["Gemini Nano on-device", "Best Take", "Magic Eraser"],
+      "benchmark_confidence": "measured"
+    },
+    {
+      "phone_id": "pixel-9a",
+      "name": "Pixel 9a",
+      "brand": "Google",
+      "ecosystem": "android",
+      "tier": "mid",
+      "price_usd": 499,
+      "release_year": 2025,
+      "specs": {
+        "performance_score": 68, "camera_score": 82, "battery_hours": 32, "display_score": 78,
+        "ram_gb": 8, "storage_gb": 128, "peak_brightness_nits": 1400, "refresh_hz_min": 30, "refresh_hz_max": 120,
+        "panel_type": "oled", "main_sensor_size": "1/1.5", "has_telephoto": false, "has_ultrawide": true,
+        "charge_watts": 23, "has_headphone_jack": false, "has_physical_sim": true, "ip_rating": "IP67",
+        "bands_5g": ["n1", "n3", "n78", "n77"], "repairability_score": 6
+      },
+      "support": { "os_update_years": 7, "security_update_years": 7, "release_date": "2025-05-07", "eol": false },
+      "tco_inputs": { "annual_subscription_usd": 15, "repair_risk_usd": 130 },
+      "delighters": ["Gemini Nano on-device"],
+      "benchmark_confidence": "measured"
+    },
+    {
+      "phone_id": "redmagic-10-pro",
+      "name": "RedMagic 10 Pro",
+      "brand": "Nubia",
+      "ecosystem": "android",
+      "tier": "flagship",
+      "price_usd": 749,
+      "release_year": 2025,
+      "specs": {
+        "performance_score": 97, "camera_score": 60, "battery_hours": 26, "display_score": 89,
+        "ram_gb": 12, "storage_gb": 256, "peak_brightness_nits": 2000, "refresh_hz_min": 1, "refresh_hz_max": 144,
+        "panel_type": "ltpo-oled", "main_sensor_size": "1/1.56", "has_telephoto": false, "has_ultrawide": true,
+        "charge_watts": 100, "has_headphone_jack": true, "has_physical_sim": true, "ip_rating": "IPX5",
+        "bands_5g": ["n1", "n3", "n78", "n41"], "repairability_score": 4
+      },
+      "support": { "os_update_years": 2, "security_update_years": 3, "release_date": "2025-02-01", "eol": false },
+      "tco_inputs": { "annual_subscription_usd": 0, "repair_risk_usd": 160 },
+      "delighters": ["active internal fan", "shoulder triggers", "headphone jack"],
+      "benchmark_confidence": "estimated"
+    },
+    {
+      "phone_id": "fairphone-5",
+      "name": "Fairphone 5",
+      "brand": "Fairphone",
+      "ecosystem": "android",
+      "tier": "mid",
+      "price_usd": 549,
+      "release_year": 2023,
+      "specs": {
+        "performance_score": 48, "camera_score": 58, "battery_hours": 30, "display_score": 70,
+        "ram_gb": 8, "storage_gb": 256, "peak_brightness_nits": 850, "refresh_hz_min": 60, "refresh_hz_max": 90,
+        "panel_type": "oled", "main_sensor_size": "1/1.96", "has_telephoto": false, "has_ultrawide": true,
+        "charge_watts": 30, "has_headphone_jack": true, "has_physical_sim": true, "ip_rating": "IP54",
+        "bands_5g": ["n1", "n3", "n78", "n28"], "repairability_score": 9
+      },
+      "support": { "os_update_years": 8, "security_update_years": 10, "release_date": "2023-08-30", "eol": false },
+      "tco_inputs": { "annual_subscription_usd": 0, "repair_risk_usd": 50 },
+      "delighters": ["modular replaceable battery", "fairtrade materials"],
+      "benchmark_confidence": "measured"
+    },
+    {
+      "phone_id": "moto-g-power",
+      "name": "Moto G Power",
+      "brand": "Motorola",
+      "ecosystem": "android",
+      "tier": "entry",
+      "price_usd": 199,
+      "release_year": 2024,
+      "specs": {
+        "performance_score": 35, "camera_score": 40, "battery_hours": 38, "display_score": 50,
+        "ram_gb": 6, "storage_gb": 128, "peak_brightness_nits": 500, "refresh_hz_min": 60, "refresh_hz_max": 90,
+        "panel_type": "lcd", "main_sensor_size": "1/2.0", "has_telephoto": false, "has_ultrawide": true,
+        "charge_watts": 30, "has_headphone_jack": true, "has_physical_sim": true, "ip_rating": "IP52",
+        "bands_5g": ["n1", "n3", "n78"], "repairability_score": 7
+      },
+      "support": { "os_update_years": 2, "security_update_years": 4, "release_date": "2024-03-21", "eol": false },
+      "tco_inputs": { "annual_subscription_usd": 0, "repair_risk_usd": 90 },
+      "delighters": ["headphone jack"],
+      "benchmark_confidence": "estimated"
+    },
+    {
+      "phone_id": "oneplus-13",
+      "name": "OnePlus 13",
+      "brand": "OnePlus",
+      "ecosystem": "android",
+      "tier": "flagship",
+      "price_usd": 899,
+      "release_year": 2025,
+      "specs": {
+        "performance_score": 94, "camera_score": 85, "battery_hours": 31, "display_score": 92,
+        "ram_gb": 12, "storage_gb": 256, "peak_brightness_nits": 2200, "refresh_hz_min": 1, "refresh_hz_max": 120,
+        "panel_type": "ltpo-oled", "main_sensor_size": "1/1.4", "has_telephoto": true, "has_ultrawide": true,
+        "charge_watts": 100, "has_headphone_jack": false, "has_physical_sim": true, "ip_rating": "IP68",
+        "bands_5g": ["n1", "n3", "n78", "n77", "n41", "n28"], "repairability_score": 5
+      },
+      "support": { "os_update_years": 4, "security_update_years": 5, "release_date": "2025-01-07", "eol": false },
+      "tco_inputs": { "annual_subscription_usd": 10, "repair_risk_usd": 170 },
+      "delighters": ["100W charge", "Hasselblad color"],
+      "benchmark_confidence": "measured"
+    },
+    {
+      "phone_id": "iphone-15-plus-refurb",
+      "name": "iPhone 15 Plus (refurbished)",
+      "brand": "Apple",
+      "ecosystem": "ios",
+      "tier": "upper_mid",
+      "price_usd": 599,
+      "release_year": 2023,
+      "specs": {
+        "performance_score": 80, "camera_score": 82, "battery_hours": 30, "display_score": 80,
+        "ram_gb": 6, "storage_gb": 128, "peak_brightness_nits": 1200, "refresh_hz_min": 60, "refresh_hz_max": 60,
+        "panel_type": "oled", "main_sensor_size": "1/1.56", "has_telephoto": false, "has_ultrawide": true,
+        "charge_watts": 27, "has_headphone_jack": false, "has_physical_sim": true, "ip_rating": "IP68",
+        "bands_5g": ["n1", "n3", "n78", "n77"], "repairability_score": 5
+      },
+      "support": { "os_update_years": 4, "security_update_years": 5, "release_date": "2023-09-22", "eol": false },
+      "tco_inputs": { "annual_subscription_usd": 36, "repair_risk_usd": 160, "trade_in_retention_override": { "1": 0.40, "2": 0.28, "3": 0.18, "4": 0.10, "5": 0.06 } },
+      "delighters": ["refurb lowers e-waste"],
+      "benchmark_confidence": "measured"
+    }
+  ]
+}
+

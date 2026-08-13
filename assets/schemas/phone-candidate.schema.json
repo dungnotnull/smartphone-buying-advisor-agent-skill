@@ -1,0 +1,71 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://smartphone-buying-advisor/phone-candidate.schema.json",
+  "title": "Phone Candidate",
+  "description": "A catalog entry for a candidate phone. Seeded by scripts/seed_database.py into scripts/data/phone_catalog.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["phone_id", "name", "ecosystem", "tier", "price_usd", "specs", "support", "tco_inputs"],
+  "properties": {
+    "phone_id": { "type": "string", "minLength": 1 },
+    "name": { "type": "string", "minLength": 1 },
+    "brand": { "type": "string", "minLength": 1 },
+    "ecosystem": { "enum": ["ios", "android", "harmonyos"] },
+    "tier": { "enum": ["entry", "mid", "upper_mid", "flagship", "ultra_flagship"] },
+    "price_usd": { "type": "number", "minimum": 0 },
+    "release_year": { "type": "integer", "minimum": 2015 },
+    "specs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["performance_score", "camera_score", "battery_hours", "display_score", "ram_gb", "storage_gb"],
+      "properties": {
+        "performance_score": { "type": "number", "minimum": 0, "maximum": 100, "description": "Normalized sustained throughput, Geekbench-style." },
+        "camera_score": { "type": "number", "minimum": 0, "maximum": 100, "description": "DXOMARK-style composite." },
+        "battery_hours": { "type": "number", "minimum": 4, "maximum": 120, "description": "Mixed-use effective hours." },
+        "display_score": { "type": "number", "minimum": 0, "maximum": 100 },
+        "ram_gb": { "type": "integer", "minimum": 1 },
+        "storage_gb": { "type": "integer", "minimum": 16 },
+        "peak_brightness_nits": { "type": "integer", "minimum": 200 },
+        "refresh_hz_min": { "type": "integer", "minimum": 1 },
+        "refresh_hz_max": { "type": "integer", "minimum": 60 },
+        "panel_type": { "enum": ["oled", "ltpo-oled", "lcd", "amoled"] },
+        "main_sensor_size": { "type": "string", "description": "e.g. 1/1.3 inch" },
+        "has_telephoto": { "type": "boolean" },
+        "has_ultrawide": { "type": "boolean" },
+        "charge_watts": { "type": "integer", "minimum": 5 },
+        "has_headphone_jack": { "type": "boolean" },
+        "has_physical_sim": { "type": "boolean" },
+        "ip_rating": { "type": "string" },
+        "bands_5g": { "type": "array", "items": { "type": "string" } },
+        "repairability_score": { "type": "number", "minimum": 0, "maximum": 10 }
+      }
+    },
+    "support": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["os_update_years", "security_update_years"],
+      "properties": {
+        "os_update_years": { "type": "number", "minimum": 0 },
+        "security_update_years": { "type": "number", "minimum": 0 },
+        "release_date": { "type": "string", "format": "date" },
+        "eol": { "type": "boolean" }
+      }
+    },
+    "tco_inputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["annual_subscription_usd", "repair_risk_usd"],
+      "properties": {
+        "annual_subscription_usd": { "type": "number", "minimum": 0 },
+        "repair_risk_usd": { "type": "number", "minimum": 0 },
+        "trade_in_retention_override": {
+          "type": "object",
+          "additionalProperties": { "type": "number", "minimum": 0, "maximum": 1 },
+          "description": "age_years -> retention fraction override"
+        }
+      }
+    },
+    "delighters": { "type": "array", "items": { "type": "string" } },
+    "benchmark_confidence": { "enum": ["measured", "estimated"] }
+  }
+}

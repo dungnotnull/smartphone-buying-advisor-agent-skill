@@ -1,0 +1,91 @@
+{
+  "schema": "buyer-profile.schema.json (synthetic fixtures)",
+  "generated": "2026-08-04",
+  "personas": [
+    {
+      "id": "P-GAMER",
+      "label": "Gamer",
+      "request": {
+        "text": "I want a phone for high-framerate gaming, Genshin at max settings without throttling, battery that lasts long sessions. Budget around 800 dollars, currently on Android, want to keep headphone jack if possible, keep it 3 years.",
+        "jobs": ["Play demanding mobile games at max framerate for long sessions without thermal throttling"],
+        "budget": {"max": 800, "currency": "USD"},
+        "current_ecosystem": "android",
+        "ecosystem": "android",
+        "must_haves": ["specs.has_headphone_jack"],
+        "horizon_years": 3,
+        "top3": ["performance", "battery", "display"]
+      }
+    },
+    {
+      "id": "P-PHOTOGRAPHER",
+      "label": "Photographer",
+      "request": {
+        "text": "I shoot low-light street photos and 4K video for my blog. Camera quality matters most, then battery for a day of shooting. Ecosystem doesn't matter, budget 1000, keep 4 years.",
+        "jobs": ["Capture publishable low-light photos and 4K video for a travel blog"],
+        "budget": {"max": 1000, "currency": "USD"},
+        "current_ecosystem": "unknown",
+        "ecosystem": "any",
+        "must_haves": [],
+        "horizon_years": 4,
+        "top3": ["camera", "battery", "display"]
+      }
+    },
+    {
+      "id": "P-BUDGET",
+      "label": "Budget buyer",
+      "request": {
+        "text": "Need a cheap reliable phone under 250 dollars that still gets security updates for a few years. Battery should last the day. Don't care about camera much. Keep it 4 years if possible.",
+        "jobs": ["Reliable daily phone calls, messaging, maps, and long battery on a tight budget"],
+        "budget": {"max": 250, "currency": "USD"},
+        "current_ecosystem": "android",
+        "ecosystem": "any",
+        "must_haves": [],
+        "horizon_years": 4,
+        "top3": ["price_value", "battery", "software_longevity"]
+      }
+    },
+    {
+      "id": "P-BUSINESS",
+      "label": "Business / productivity",
+      "request": {
+        "text": "Work phone for email, calendar, MDM, all-day battery and strong security updates. I'm on iOS now with an Apple Watch. Budget 1000, keep 5 years.",
+        "jobs": ["Run enterprise email, calendar, MDM, and secure comms all day on a single charge"],
+        "budget": {"max": 1000, "currency": "USD"},
+        "current_ecosystem": "ios",
+        "ecosystem": "ios",
+        "must_haves": ["specs.bands_5g"],
+        "horizon_years": 5,
+        "top3": ["software_longevity", "ecosystem_fit", "battery"]
+      }
+    },
+    {
+      "id": "P-MINIMALIST",
+      "label": "Minimalist / longevity",
+      "request": {
+        "text": "I want to keep a phone 5+ years, repair it myself, no e-waste. Longest possible software support and a replaceable battery. Price up to 600. Currently Android.",
+        "jobs": ["Own a durable, repairable phone for 5+ years with minimal maintenance and e-waste"],
+        "budget": {"max": 600, "currency": "USD"},
+        "current_ecosystem": "android",
+        "ecosystem": "android",
+        "must_haves": [],
+        "horizon_years": 5,
+        "top3": ["software_longevity", "price_value", "battery"]
+      }
+    },
+    {
+      "id": "P-ECOSYSTEM-SWITCHER",
+      "label": "Ecosystem switcher",
+      "request": {
+        "text": "I'm on Android with a Galaxy Watch and about 60 dollars of paid apps, thinking of switching to an iPhone for the camera and updates. Want to know the real cost. Budget 1100, keep 4 years.",
+        "jobs": ["Evaluate whether switching from Android to iOS is worth it after factoring real switching costs"],
+        "budget": {"max": 1100, "currency": "USD"},
+        "current_ecosystem": "android",
+        "ecosystem": "any",
+        "must_haves": [],
+        "horizon_years": 4,
+        "top3": ["ecosystem_fit", "camera", "price_value"],
+        "switching_inputs": {"paid_app_count": 12, "incompatible_accessory_value": 250, "annual_subs_nonportable_usd": 0}
+      }
+    }
+  ]
+}

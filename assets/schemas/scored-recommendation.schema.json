@@ -1,0 +1,175 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://smartphone-buying-advisor/scored-recommendation.schema.json",
+  "title": "Scored Recommendation",
+  "description": "The full recommendation payload produced by the orchestration pipeline.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["recommendation_id", "buyer_profile_id", "methodology", "scored_candidates", "top_pick", "disqualified", "assumptions", "disclaimer", "generated_at"],
+  "properties": {
+    "recommendation_id": { "type": "string", "minLength": 1 },
+    "buyer_profile_id": { "type": "string", "minLength": 1 },
+    "methodology": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model", "principles", "weight_source"],
+      "properties": {
+        "model": { "type": "string" },
+        "principles": { "type": "array", "items": { "type": "string", "pattern": "^PR-\\d{2}$" } },
+        "weight_source": { "type": "string" },
+        "notes": { "type": "array", "items": { "type": "string" } },
+        "robustness": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "topsis": {
+              "type": "object",
+              "properties": {
+                "agreement": { "type": "boolean" },
+                "topsis_winner": { "type": ["string","null"] },
+                "weighted_winner": { "type": ["string","null"] },
+                "topsis_rank_of_weighted_winner": { "type": ["integer","null"] },
+                "note": { "type": "string" },
+                "topsis_rows": { "type": "array", "items": { "type": "object" } }
+              }
+            },
+            "sensitivity": {
+              "type": "object",
+              "properties": {
+                "base_top_pick": { "type": ["string","null"] },
+                "top_pick_stability": { "type": "number" },
+                "perturbations_tested": { "type": "integer" },
+                "robust": { "type": "boolean" },
+                "note": { "type": "string" },
+                "distinct_top_picks": { "type": "array", "items": { "type": "object" } },
+                "runner_up_share": { "type": "number" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "scored_candidates": {
+      "type": "array",
+      "minItems": 0,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["phone_id", "name", "composite_score", "criterion_utilities", "weights_used", "tco", "benchmark_confidence"],
+        "properties": {
+          "phone_id": { "type": "string" },
+          "name": { "type": "string" },
+          "composite_score": { "type": "number", "minimum": 0, "maximum": 100 },
+          "criterion_utilities": {
+            "type": "object",
+            "required": ["performance", "camera", "battery", "display", "software_longevity", "ecosystem_fit", "price_value"],
+            "additionalProperties": { "type": "number", "minimum": 0, "maximum": 100 },
+            "properties": {
+              "performance": { "type": "number" },
+              "camera": { "type": "number" },
+              "battery": { "type": "number" },
+              "display": { "type": "number" },
+              "software_longevity": { "type": "number" },
+              "ecosystem_fit": { "type": "number" },
+              "price_value": { "type": "number" }
+            }
+          },
+          "weights_used": {
+            "type": "object",
+            "required": ["performance", "camera", "battery", "display", "software_longevity", "ecosystem_fit", "price_value"],
+            "additionalProperties": { "type": "number", "minimum": 0, "maximum": 1 },
+            "properties": {
+              "performance": { "type": "number" }, "camera": { "type": "number" }, "battery": { "type": "number" },
+              "display": { "type": "number" }, "software_longevity": { "type": "number" },
+              "ecosystem_fit": { "type": "number" }, "price_value": { "type": "number" }
+            }
+          },
+          "tco": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["currency", "sticker_price", "switching_cost", "subscriptions_total", "expected_trade_in", "expected_repair", "tco", "annualized_tco", "assumptions"],
+            "properties": {
+              "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+              "sticker_price": { "type": "number", "minimum": 0 },
+              "switching_cost": { "type": "number", "minimum": 0 },
+              "subscriptions_total": { "type": "number", "minimum": 0 },
+              "expected_trade_in": { "type": "number", "minimum": 0 },
+              "expected_repair": { "type": "number", "minimum": 0 },
+              "tco": { "type": "number", "minimum": 0 },
+              "annualized_tco": { "type": "number", "minimum": 0 },
+              "switching_breakdown": {
+                "type": "object",
+                "properties": {
+                  "app_repurchase": { "type": "number" },
+                  "accessory_replacement": { "type": "number" },
+                  "subscription_continuity": { "type": "number" },
+                  "learning_curve": { "type": "number" },
+                  "data_continuity_loss": { "type": "number" }
+                }
+              },
+              "assumptions": { "type": "array", "items": { "type": "string" } }
+            }
+          },
+          "benchmark_confidence": { "enum": ["measured", "estimated"] },
+          "topsis_closeness": { "type": "number", "minimum": 0, "maximum": 1 },
+          "delighters": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "top_pick": { "type": ["string","null"], "description": "phone_id of the top recommendation (null in disqualified-only path)" },
+    "runner_up": { "type": ["string", "null"] },
+    "trade_offs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["dimension", "winner", "trade_off", "evidence", "principle"],
+        "additionalProperties": false,
+        "properties": {
+          "dimension": { "type": "string" },
+          "winner": { "type": "string" },
+          "trade_off": { "type": "string", "minLength": 4 },
+          "evidence": { "type": "string" },
+          "principle": { "type": "string", "pattern": "^PR-\\d{2}$" }
+        }
+      }
+    },
+    "spec_flag": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "top_spec_phone": { "type": "string" },
+        "top_spec_criterion": { "type": "string" },
+        "composite_winner": { "type": "string" },
+        "message": { "type": "string" }
+      }
+    },
+    "disqualified": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["phone_id", "failed_requirements", "class"],
+        "properties": {
+          "phone_id": { "type": "string" },
+          "name": { "type": ["string","null"] },
+          "failed_requirements": { "type": "array", "items": { "type": "string" } },
+          "class": { "enum": ["must-be"] }
+        }
+      }
+    },
+    "assumptions": { "type": "array", "items": { "type": "string" } },
+    "disclaimer": { "type": "string", "minLength": 10 },
+    "guardrail_report": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["passed"],
+      "properties": {
+        "passed": { "type": "boolean" },
+        "violations": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "generated_at": { "type": "string", "format": "date-time" }
+  }
+}
+
+

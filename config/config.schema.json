@@ -1,0 +1,78 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://smartphone-buying-advisor/config.schema.json",
+  "title": "Smartphone Buying Advisor System Configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "project", "feature_flags", "llm", "agents", "default_weights", "budget_tiers_usd", "paths"],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version", "domain", "log_level"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+        "domain": { "type": "string", "minLength": 1 },
+        "log_level": { "enum": ["DEBUG", "INFO", "WARNING", "ERROR"] }
+      }
+    },
+    "feature_flags": {
+      "type": "object",
+      "additionalProperties": { "type": ["boolean", "integer"] },
+      "required": ["enable_ecosystem_tco", "enable_kano_classification", "enable_strict_schema_validation", "max_candidates_considered"],
+      "properties": {
+        "enable_ecosystem_tco": { "type": "boolean" },
+        "enable_kano_classification": { "type": "boolean" },
+        "enable_trade_in_guidance": { "type": "boolean" },
+        "enable_spec_flagging": { "type": "boolean" },
+        "enable_strict_schema_validation": { "type": "boolean" },
+        "enable_citations": { "type": "boolean" },
+        "enable_shortlist_only": { "type": "boolean" },
+        "max_candidates_considered": { "type": "integer", "minimum": 2, "maximum": 50 }
+      }
+    },
+    "llm": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["provider", "model", "temperature", "max_tokens", "timeout_seconds", "max_retries", "context_budget_tokens"],
+      "properties": {
+        "provider": { "type": "string" },
+        "model": { "type": "string" },
+        "temperature": { "type": "number", "minimum": 0, "maximum": 2 },
+        "max_tokens": { "type": "integer", "minimum": 256 },
+        "timeout_seconds": { "type": "integer", "minimum": 5 },
+        "max_retries": { "type": "integer", "minimum": 0, "maximum": 10 },
+        "retry_backoff_seconds": { "type": "number", "minimum": 0 },
+        "fallback_model": { "type": "string" },
+        "context_budget_tokens": { "type": "integer", "minimum": 1024 }
+      }
+    },
+    "agents": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "router": { "type": "object", "properties": { "confidence_threshold": { "type": "number", "minimum": 0, "maximum": 1 } } },
+        "elicitation": { "type": "object", "properties": { "max_clarifying_rounds": { "type": "integer", "minimum": 0, "maximum": 5 }, "assume_reasonable_defaults": { "type": "boolean" } } },
+        "scoring": { "type": "object", "properties": { "min_candidates_for_mcda": { "type": "integer", "minimum": 1 }, "score_precision": { "type": "integer", "minimum": 0, "maximum": 6 } } },
+        "recommendation": { "type": "object", "properties": { "top_k": { "type": "integer", "minimum": 1, "maximum": 10 }, "include_runner_up": { "type": "boolean" }, "require_trade_off_section": { "type": "boolean" } } }
+      }
+    },
+    "default_weights": {
+      "type": "object",
+      "additionalProperties": { "type": "number", "minimum": 0, "maximum": 1 },
+      "required": ["performance", "camera", "battery", "display", "software_longevity", "ecosystem_fit", "price_value"]
+    },
+    "budget_tiers_usd": {
+      "type": "object",
+      "additionalProperties": { "type": "array", "items": { "type": "integer", "minimum": 0 }, "minItems": 2, "maxItems": 2 },
+      "required": ["entry", "mid", "upper_mid", "flagship", "ultra_flagship"]
+    },
+    "paths": {
+      "type": "object",
+      "additionalProperties": { "type": "string" },
+      "required": ["references_dir", "assets_dir", "schemas_dir", "scripts_dir", "catalog_path", "personas_path"]
+    }
+  }
+}

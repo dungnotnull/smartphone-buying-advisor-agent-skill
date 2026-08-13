@@ -1,0 +1,96 @@
+# ============================================================================
+# Smartphone Buying Advisor - System Configuration
+# ============================================================================
+# Type-safe configuration loaded by scripts/load_config.py and validated
+# against config/config.schema.json. Override any value via environment
+# variable using the prefix SBA_ and double-underscore path separator.
+# Example: SBA__llm__temperature=0.2  ->  llm.temperature = 0.2
+# ============================================================================
+
+schema_version: "1.1.0"
+project:
+  name: smartphone-buying-advisor
+  version: "1.0.0"
+  domain: consumer-technology-advisory
+  log_level: INFO   # DEBUG | INFO | WARNING | ERROR
+
+# ----------------------------------------------------------------------------
+# Feature flags (system-wide). All flags default to false unless explicitly
+# enabled here or via env. See references/guardrails.md for rationale.
+# ----------------------------------------------------------------------------
+feature_flags:
+  enable_ecosystem_tco: true
+  enable_kano_classification: true
+  enable_trade_in_guidance: true
+  enable_spec_flagging: true          # flag when "best spec" != "best fit"
+  enable_strict_schema_validation: true
+  enable_citations: true
+  enable_shortlist_only: false        # restrict to a curated shortlist
+  max_candidates_considered: 12
+
+# ----------------------------------------------------------------------------
+# LLM parameters. No model pulling/training is performed; these configure
+# the reasoning calls made by the orchestration layer.
+# ----------------------------------------------------------------------------
+llm:
+  provider: anthropic
+  model: claude-sonnet-4-5
+  temperature: 0.2
+  max_tokens: 4096
+  timeout_seconds: 60
+  max_retries: 3
+  retry_backoff_seconds: 2
+  fallback_model: claude-haiku-4-5
+  context_budget_tokens: 16000        # hard cap for assembled prompt context
+
+# ----------------------------------------------------------------------------
+# Agent router / sub-agent orchestration parameters.
+# ----------------------------------------------------------------------------
+agents:
+  router:
+    confidence_threshold: 0.6         # below this -> clarifying question
+  elicitation:
+    max_clarifying_rounds: 2
+    assume_reasonable_defaults: true
+  scoring:
+    min_candidates_for_mcda: 2
+    score_precision: 2                # decimal places
+  recommendation:
+    top_k: 3
+    include_runner_up: true
+    require_trade_off_section: true
+
+# ----------------------------------------------------------------------------
+# Scoring weights (default profile). Per-buyer weights are derived from the
+# elicitation step in references/mcda-scoring.md; these are the fallback
+# neutral priors used when a buyer does not express a preference.
+# ----------------------------------------------------------------------------
+default_weights:
+  performance: 0.18
+  camera: 0.18
+  battery: 0.18
+  display: 0.12
+  software_longevity: 0.10
+  ecosystem_fit: 0.10
+  price_value: 0.14
+
+# ----------------------------------------------------------------------------
+# Budget tiers (USD). Used for tier-appropriate reasoning & guardrails.
+# ----------------------------------------------------------------------------
+budget_tiers_usd:
+  entry: [0, 250]
+  mid: [251, 600]
+  upper_mid: [601, 900]
+  flagship: [901, 1300]
+  ultra_flagship: [1301, 9999]
+
+# ----------------------------------------------------------------------------
+# Paths (relative to project root). Used by scripts.
+# ----------------------------------------------------------------------------
+paths:
+  references_dir: references
+  assets_dir: assets
+  schemas_dir: assets/schemas
+  scripts_dir: scripts
+  catalog_path: scripts/data/phone_catalog.json
+  personas_path: scripts/data/buyer_personas.json
